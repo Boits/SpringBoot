@@ -1,0 +1,44 @@
+## Настройка параметров в Helm
+#
+## используется в Helm-чартах для параметризации конфигурации вашего приложения.
+## Этот файл позволяет задавать значения,
+## которые будут подставлены в шаблоны манифестов Kubernetes.
+#
+## эти значения можно использовать в deployment.yam
+## Пример: {{ .Values.replicaCount }}
+#
+#replicaCount: 3  # Количество реплик
+#
+#image:
+#  repository: my-app-image  # Репозиторий Docker-образа
+#  tag: "1.0.0"  # Тег образа
+#  pullPolicy: IfNotPresent  # Политика вытягивания образа
+#
+#service:
+#  enabled: true  # Включить сервис
+#  name: my-app  # Имя сервиса
+#  type: ClusterIP  # Тип сервиса (ClusterIP, NodePort, LoadBalancer)
+#  port: 80  # Порт сервиса
+#  targetPort: 8080  # Порт, на который направляется трафик
+#
+#resources:
+#  requests:
+#    cpu: "250m"  # Запрашиваемое количество CPU
+#    memory: "512Mi"  # Запрашиваемое количество памяти
+#  limits:
+#    cpu: "500m"  # Максимальное количество CPU
+#    memory: "1Gi"  # Максимальное количество памяти
+#
+#env:
+#  - name: DATABASE_URL  # Переменная окружения
+#    value: "postgresql://user:password@hostname:5432/dbname"
+#
+#persistence:
+#  enabled: true  # Включить постоянное хранилище
+#  storageClass: "standard"  # Класс хранилища
+#  accessMode: ReadWriteOnce  # Режим доступа
+#  size: 1Gi  # Размер хранилища
+#
+## Дополнительные настройки
+#extraConfig: |
+#  logLevel: debug

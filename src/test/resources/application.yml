@@ -1,0 +1,10 @@
+spring:
+  profiles:
+    active: test
+
+server:
+  port: 9091
+
+app:
+  id: 3
+  name: NAME-TEST1

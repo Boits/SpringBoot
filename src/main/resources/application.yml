@@ -1,0 +1,132 @@
+spring:
+  profiles:
+    active: local
+
+  # настройка MVC resolver
+  mvc:
+    view:
+      prefix: /WEB-INF/views/
+      suffix: .jsp
+
+  #настройка Spring Cloud Gateway
+  #Этот инструмент позволяет легко маршрутизировать запросы к различным микросервисам,
+  #а также обеспечивает дополнительные функции, такие как фильтрация и управление безопасностью.
+  #cloud:
+  #  gateway:
+  #    routes:
+  #      - id: user_service
+  #        uri: http://localhost:8081
+  #        predicates:
+  #          - Path=/users/**
+  #      - id: product_service
+  #        uri: http://localhost:8082
+  #        predicates:
+  #          - Path=/products/**
+
+  # настройка конфигурации для OAuth2 клиента - OLD для Google
+#  security:
+#    oauth2:
+#      client:
+#        registration:
+#          google: # Регистрация клиента для Google OAuth2
+#            client-id: your-client-id # можно получить в панели разработчика Google Cloud
+#            client-secret: your-client-secret # можно получить в панели разработчика Google Cloud
+#            scope: profile, email
+#            redirect-uri: "http://localhost:8080/login/oauth2/code/google"
+#            # "{baseUrl}/login/oauth2/code/{registrationId}"
+#            # redirect-uri - URL-адрес, на который провайдер OAuth2 перенаправляет
+#            #пользователя после успешной аутентификации с Authorization Code.
+#            authorization-grant-type: authorization_code
+#            client-authentication-method: post
+#            provider: google
+#        provider:
+#          google:
+#            authorization-uri: https://accounts.google.com/o/oauth2/auth
+#            #authorization-uri - URL-адрес, на который пользователь будет перенаправлен для входа на OAuth2 сервер.
+#            token-uri: https://oauth2.googleapis.com/token
+#            #token-uri - URL-адрес, по которому клиентское приложение отправляет запрос для получения Access Token.
+#            user-info-uri: https://www.googleapis.com/oauth2/v3/userinfo
+#            user-name-attribute: sub
+
+  # настройка конфигурации для OAuth2 в Keycloak
+  security:
+    oauth2:
+#      client:
+#        registration:
+#          keycloak: # registrationId
+#            client-id: spring-app-client-2
+#            client-secret: mMUNMu92vCdASF4C5BmihqrqONYXQHPx
+#            scope: openid, profile, email
+#            redirect-uri: "http://localhost:8080/login/oauth2/code/keycloak"
+#            #"{baseUrl}/login/oauth2/code/{registrationId}"
+#            authorization-grant-type: authorization_code
+#            provider: keycloak
+#        provider:
+#          keycloak:
+#            authorization-uri: http://localhost:8083/realms/demo-realm/protocol/openid-connect/auth
+#            #URI для авторизации (Keycloak предоставит пользователю страницу для ввода данных для аутентификации).
+#            token-uri: http://localhost:8083/realms/demo-realm/protocol/openid-connect/token
+#            #URI для получения токена доступа
+#            user-info-uri: http://localhost:8083/realms/demo-realm/protocol/openid-connect/userinfo
+#            #URI для получения информации о пользователе (например, его имя, email).
+#            jwk-set-uri: http://localhost:8083/realms/demo-realm/protocol/openid-connect/certs
+#            #URI, куда будет перенаправлен пользователь после аутентификации.
+      #or
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8083/realms/demo-realm
+          # это URL вашего авторизационного сервера (Keycloak),
+          # где ваш ресурсный сервер будет проверять подпись токенов
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8083/realms/demo-realm
+
+server:
+  port: 8081
+
+# Настройка Eureka Client (Spring Cloud)
+# Теперь будет зарегистрирован на сервере Eureka,
+# и вы сможете просматривать доступные сервисы по адресу http://localhost:8761
+# Теперь можно обращаться к другому сервису по имени
+#ProductOrder order = restTemplate.getForObject("http://order-service/orders/{id}", ProductOrder.class, orderId);
+#eureka:
+#  client:
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka/
+#    instance:
+#      prefer-ip-address: true
+
+#actuator
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: health,info,metrics,trace,scheduledtasks
+
+#actuator with prometheus
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus,health,info,metrics,trace,scheduledtasks
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+app:
+  id: 1
+  name: NAME
+
+#логирование
+logging:
+  level:
+    root: INFO
+    org:
+      #springframework: ERROR #Это ограничивает уровень логирования для указанного пакета, что означает, что логи на уровне ниже ERROR не будут выводиться.
+      example2:
+        service: INFO #DEBUG
+        exception: ERROR
+  structured:
+    format: console
+
